@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸 Breast Cancer Predictor</h1>
+            <p>Enter tumor properties (mean values) to predict diagnosis.</p>
+        </div>
+
+        <form method="POST" action="/">
+            <div class="form-group">
+                <label for="radius_mean">Radius Mean</label>
+                <input type="number" step="0.01" name="radius_mean" id="radius_mean" placeholder="e.g. 14.1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="texture_mean">Texture Mean</label>
+                <input type="number" step="0.01" name="texture_mean" id="texture_mean" placeholder="e.g. 19.3" required>
+            </div>
+
+            <div class="form-group">
+                <label for="perimeter_mean">Perimeter Mean</label>
+                <input type="number" step="0.01" name="perimeter_mean" id="perimeter_mean" placeholder="e.g. 92.0"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="area_mean">Area Mean</label>
+                <input type="number" step="0.1" name="area_mean" id="area_mean" placeholder="e.g. 650.0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="smoothness_mean">Smoothness Mean</label>
+                <input type="number" step="0.0001" name="smoothness_mean" id="smoothness_mean" placeholder="e.g. 0.09"
+                    required>
+            </div>
+
+            <button type="submit" class="btn">Analyze Tumor</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-box {{ result_class }}">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            <p>Project by Ayomide Ibitola (23CG034077)</p>
+            <p class="disclaimer">Note: Educational purpose only. Not for medical diagnosis.</p>
+        </div>
+    </div>
+</body>
+
+</html>
