@@ -2,5 +2,5 @@ Name: Ayomide Ibitola
 Matric Number: 23CG034077
 Machine Learning Algorithm Used: Logistic Regression
 Model persistence method used: Joblib
-Live URL of the hosted application: [INSERT LIVE URL HERE AFTER DEPLOYMENT]
-GitHub repository link: [INSERT GITHUB LINK HERE]
+Live URL of the hosted application: https://breastcancer-ai-model-project.onrender.com
+GitHub repository link: https://github.com/AyoIbitola/BreastCancer_ai-model_project
